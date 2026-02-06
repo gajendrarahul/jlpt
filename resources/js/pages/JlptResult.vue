@@ -1,0 +1,77 @@
+<template>
+    <div class="flex justify-center items-center min-h-[80vh] p-5">
+        <div class="bg-white p-12 rounded-2xl shadow-2xl text-center max-w-lg w-full border border-gray-100">
+            <h1 class="text-3xl font-extrabold text-gray-800 mb-8 tracking-tight">Exam Complete!</h1>
+            <div class="my-10">
+                <div class="inline-flex flex-col items-center justify-center w-52 h-52 rounded-full bg-gradient-to-br from-indigo-500 via-purple-600 to-indigo-700 text-white shadow-2xl transform transition-transform hover:scale-105">
+                    <span class="text-7xl font-black leading-none">{{ score }}</span>
+                    <span class="text-lg font-medium opacity-90 mt-2">Points</span>
+                </div>
+            </div>
+            <p class="text-2xl font-semibold text-gray-600 mb-10">{{ level }} Level</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                    @click="goToDashboard"
+                    class="px-8 py-4 text-base font-bold bg-gray-100 text-gray-700 rounded-xl cursor-pointer transition-all duration-200 hover:bg-gray-200 hover:shadow-md active:scale-95 shadow-sm"
+                >
+                    Back to Dashboard
+                </button>
+                <button
+                    @click="retakeExam"
+                    class="px-8 py-4 text-base font-bold bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl cursor-pointer transition-all duration-200 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg active:scale-95 shadow-md"
+                >
+                    Retake Exam
+                </button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import jlptService from '../services/jlptService';
+
+const router = useRouter();
+const route = useRoute();
+
+// Get score and level from route params
+const score = ref(Number(route.params.score || 0));
+const level = ref('');
+
+onMounted(() => {
+    console.log('Result Page mounted. Received score:', score.value);
+    // Try to get level from route params first, then from sessionStorage
+    if (route.params.level) {
+        level.value = route.params.level;
+        // Store for future reference
+        sessionStorage.setItem('jlpt_last_level', route.params.level);
+    } else {
+        // Fallback to last level
+        level.value = sessionStorage.getItem('jlpt_last_level') || 'N5';
+    }
+});
+
+const goToDashboard = () => {
+    router.push({ name: 'JlptDashboard' });
+};
+
+const retakeExam = async () => {
+    try {
+        const response = await jlptService.startExam(level.value);
+
+        // Store exam data in sessionStorage
+        sessionStorage.setItem('jlpt_exam_data', JSON.stringify({
+            sessionId: response.session_id,
+            questions: response.questions,
+            level: level.value
+        }));
+
+        router.push({ name: 'JlptExam' });
+    } catch (error) {
+        console.error('Failed to start exam:', error);
+        alert('Failed to start exam. Please try again.');
+    }
+};
+</script>

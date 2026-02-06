@@ -15,10 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('level'); // N1, N2, N3, N4, N5
             $table->string('section'); // vocabulary, grammar, reading, listening
+            $table->string('type')->default('standard');
             $table->text('content'); // The question text
             $table->integer('marks')->default(1);
             $table->string('media_url')->nullable(); // For listening audio or reading images
             $table->string('exam_group')->nullable(); // To group questions (e.g., reading passage)
+            $table->json('metadata')->nullable();
             $table->timestamps();
         });
 

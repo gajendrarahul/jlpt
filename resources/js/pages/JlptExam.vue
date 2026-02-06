@@ -1,7 +1,15 @@
 <template>
     <div class="max-w-4xl mx-auto p-5">
         <div class="flex justify-between items-center mb-8 pb-4 border-b-2 border-indigo-500">
-            <h1 class="text-3xl font-bold">{{ level }} Exam</h1>
+            <div class="flex items-center gap-4">
+                <h1 class="text-3xl font-bold">{{ level }} Exam</h1>
+                <button
+                    @click="cancelExam"
+                    class="px-4 py-1.5 text-sm font-semibold text-rose-500 hover:bg-rose-50 rounded-md transition-colors border border-rose-200 hover:border-rose-300"
+                >
+                    Cancel Test
+                </button>
+            </div>
             <div class="text-2xl font-bold text-indigo-600">Time: {{ formatTime(timeRemaining) }}</div>
         </div>
 
@@ -28,17 +36,28 @@
                 <p class="text-lg my-4 leading-relaxed text-gray-700">{{ question.content }}</p>
 
                 <div v-if="question.media_url" class="my-4 p-3 bg-slate-50 rounded-lg border border-slate-100">
-                    <audio controls class="w-full">
+                    <audio v-if="!isImage(question.media_url)" controls class="w-full">
                         <source :src="question.media_url" type="audio/mpeg">
                         Your browser does not support the audio element.
                     </audio>
+                    <div v-else class="flex justify-center">
+                        <img :src="question.media_url" class="max-w-full h-auto rounded-lg shadow-sm border border-gray-200" alt="Question Image" />
+                    </div>
                 </div>
 
-                <div class="flex flex-col gap-3">
+                <!-- Standard Question Options -->
+                <div v-if="question.type !== 'star_question'" class="flex flex-col gap-3">
                     <label
                         v-for="option in question.options"
                         :key="option.id"
-                        class="flex items-center p-3 bg-gray-50 rounded-md cursor-pointer transition-colors duration-200 hover:bg-gray-100 border border-transparent hover:border-indigo-200"
+                        class="flex items-center p-3 rounded-md transition-all duration-300 border-2"
+                        :class="[
+                            evaluations[question.id] === undefined
+                                ? 'bg-gray-50 cursor-pointer hover:bg-gray-100 border-transparent hover:border-indigo-200'
+                                : (answers[question.id] === option.id
+                                    ? (evaluations[question.id] ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500')
+                                    : 'bg-gray-50 opacity-60 border-transparent cursor-not-allowed')
+                        ]"
                     >
                         <input
                             type="radio"
@@ -46,10 +65,61 @@
                             :value="option.id"
                             v-model="answers[question.id]"
                             @change="submitAnswer(question.id, option.id)"
+                            :disabled="evaluations[question.id] !== undefined"
                             class="mr-3 h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"
                         />
-                        <span class="text-gray-700">{{ option.content }}</span>
+                        <span class="text-gray-700 font-medium" :class="evaluations[question.id] !== undefined && answers[question.id] === option.id ? (evaluations[question.id] ? 'text-green-700' : 'text-red-700') : ''">
+                            {{ option.content }}
+                        </span>
                     </label>
+                </div>
+
+                <!-- Star Question Interactive UI -->
+                <div v-else class="mt-6 text-center">
+                    <div class="flex flex-wrap items-center justify-center gap-4 mb-8 py-6 bg-indigo-50/50 rounded-xl border border-indigo-100 transition-all duration-300"
+                        :class="[
+                            evaluations[question.id] === undefined
+                                ? ''
+                                : (evaluations[question.id] ? 'bg-green-50 border-green-200 ring-2 ring-green-500 ring-offset-2' : 'bg-red-50 border-red-200 ring-2 ring-red-500 ring-offset-2')
+                        ]"
+                    >
+                        <div
+                            v-for="(slot, sIdx) in [0, 1, 2, 3]"
+                            :key="sIdx"
+                            @click="evaluations[question.id] === undefined && handleStarSegmentClick(question.id, null, sIdx)"
+                            class="relative min-w-[120px] h-14 px-4 flex items-center justify-center border-2 border-dashed rounded-lg transition-all duration-200"
+                            :class="[
+                                evaluations[question.id] === undefined ? 'cursor-pointer' : 'cursor-default',
+                                starAnswers[question.id]?.[sIdx]
+                                    ? 'bg-white border-indigo-400 shadow-sm'
+                                    : 'bg-indigo-100/30 border-indigo-200 hover:border-indigo-300',
+                                sIdx === 2 ? (evaluations[question.id] === undefined ? 'ring-2 ring-amber-400 ring-offset-2' : '') : ''
+                            ]"
+                        >
+                            <span v-if="starAnswers[question.id]?.[sIdx]" class="text-lg font-bold text-indigo-700">
+                                {{ starAnswers[question.id][sIdx] }}
+                            </span>
+                            <span v-else-if="sIdx === 2" class="text-2xl text-amber-500 font-black">★</span>
+                            <span v-else class="text-indigo-200 text-sm">Slot {{ sIdx + 1 }}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button
+                            v-for="segment in question.metadata?.segments"
+                            :key="segment"
+                            @click="evaluations[question.id] === undefined && handleStarSegmentClick(question.id, segment)"
+                            :disabled="isSegmentPlaced(question.id, segment) || evaluations[question.id] !== undefined"
+                            class="px-6 py-3 bg-white border-2 border-gray-200 rounded-full font-bold text-gray-700 transition-all duration-200 shadow-sm"
+                            :class="[
+                                isSegmentPlaced(question.id, segment) || evaluations[question.id] !== undefined
+                                    ? 'opacity-30 cursor-not-allowed border-gray-100 bg-gray-50'
+                                    : 'hover:border-indigo-500 hover:text-indigo-600 hover:-translate-y-1 hover:shadow-md'
+                            ]"
+                        >
+                            {{ segment }}
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -60,12 +130,11 @@
 
         <div class="text-center py-5">
             <button
-                v-if="!isLastSection || !isSectionComplete"
+                v-if="!isLastSection"
                 @click="goToNextSection"
-                :disabled="!isSectionComplete"
-                class="px-10 py-4 text-lg font-bold text-white rounded-lg cursor-pointer transition-all duration-200 shadow-md hover:-translate-y-0.5 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700"
+                class="px-10 py-4 text-lg font-bold text-white rounded-lg cursor-pointer transition-all duration-200 shadow-md hover:-translate-y-0.5 active:scale-95 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700"
             >
-                {{ isSectionComplete ? 'Next Section' : 'Complete Current Section First' }}
+                Next Section
             </button>
             <button
                 v-else
@@ -94,9 +163,64 @@ const level = ref(examData.level);
 const currentSection = ref('vocabulary');
 const sections = ['vocabulary', 'grammar', 'reading', 'listening'];
 const answers = ref({});
+const evaluations = ref({}); // { questionId: boolean }
+const starAnswers = ref({}); // { questionId: [null, null, null, null] }
 const completedSections = ref(new Set());
-const timeRemaining = ref(3600);
+const timeRemaining = ref(0);
 const timerInterval = ref(null);
+
+const getLevelDuration = (lvl) => {
+    const durations = {
+        'N1': 170 * 60,
+        'N2': 155 * 60,
+        'N3': 140 * 60,
+        'N4': 115 * 60,
+        'N5': 90 * 60
+    };
+    return durations[lvl] || 60 * 60;
+};
+
+// Star Question logic
+const handleStarSegmentClick = (questionId, segmentText, slotIndex = null) => {
+    if (!starAnswers.value[questionId]) {
+        starAnswers.value[questionId] = [null, null, null, null];
+    }
+
+    const currentArrangement = starAnswers.value[questionId];
+
+    // If slotIndex is provided, it means we are removing a segment from a slot
+    if (slotIndex !== null) {
+        currentArrangement[slotIndex] = null;
+    } else {
+        // Find first empty slot
+        const emptySlot = currentArrangement.indexOf(null);
+        if (emptySlot !== -1) {
+            // Check if segment is already placed
+            if (currentArrangement.includes(segmentText)) return;
+            currentArrangement[emptySlot] = segmentText;
+        }
+    }
+
+    // Check if ALL slots are filled before validating
+    const allFilled = currentArrangement.every(slot => slot !== null);
+
+    if (allFilled) {
+        const starSegment = currentArrangement[2]; // Index 2 is the ★ position
+        if (starSegment) {
+            // Find the option ID for this segment
+            const question = questions.value[currentSection.value].find(q => q.id === questionId);
+            const option = question.options.find(o => o.content === starSegment);
+            if (option) {
+                answers.value[questionId] = option.id;
+                submitAnswer(questionId, option.id);
+            }
+        }
+    }
+};
+
+const isSegmentPlaced = (questionId, segmentText) => {
+    return (starAnswers.value[questionId] || []).includes(segmentText);
+};
 
 const currentQuestions = computed(() => {
     return questions.value[currentSection.value] || [];
@@ -114,19 +238,7 @@ const isLastSection = computed(() => {
 });
 
 const canNavigateToSection = (targetSection) => {
-    const targetIndex = sections.indexOf(targetSection);
-    const currentIndex = sections.indexOf(currentSection.value);
-
-    // Can always go back to previous sections
-    if (targetIndex <= currentIndex) return true;
-
-    // Can go to next section only if current is complete
-    if (targetIndex === currentIndex + 1) {
-        return isSectionComplete.value;
-    }
-
-    // Can't skip sections
-    return false;
+    return true; // Random access allowed
 };
 
 const switchSection = (section) => {
@@ -139,18 +251,17 @@ const switchSection = (section) => {
     }
 
     currentSection.value = section;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
 const goToNextSection = () => {
-    if (!isSectionComplete.value) {
-        alert('Please complete all questions in the current section before proceeding.');
-        return;
-    }
-
     const currentIndex = sections.indexOf(currentSection.value);
     if (currentIndex < sections.length - 1) {
-        completedSections.value.add(currentSection.value);
+        if (isSectionComplete.value) {
+            completedSections.value.add(currentSection.value);
+        }
         currentSection.value = sections[currentIndex + 1];
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 };
 
@@ -174,11 +285,26 @@ const capitalize = (str) => {
     return str.charAt(0).toUpperCase() + str.slice(1);
 };
 
+const isImage = (url) => {
+    if (!url) return false;
+    const extensions = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'];
+    return extensions.some(ext => url.toLowerCase().endsWith(ext));
+};
+
 const submitAnswer = async (questionId, optionId) => {
     try {
-        await jlptService.submitAnswer(sessionId.value, questionId, optionId);
+        const response = await jlptService.submitAnswer(sessionId.value, questionId, optionId);
+        evaluations.value[questionId] = response.is_correct;
+        return response.is_correct;
     } catch (error) {
         console.error('Failed to submit answer:', error);
+    }
+};
+
+const cancelExam = () => {
+    if (window.confirm('Are you sure you want to cancel the test? Your progress will be lost.')) {
+        sessionStorage.removeItem('jlpt_exam_data');
+        router.push({ name: 'JlptDashboard' });
     }
 };
 
@@ -194,7 +320,8 @@ const finishExam = async () => {
             name: 'JlptResult',
             params: {
                 score: response.score,
-                level: level.value
+                level: level.value,
+                breakdown: JSON.stringify(response.breakdown)
             }
         });
     } catch (error) {
@@ -209,6 +336,10 @@ onMounted(() => {
         router.push({ name: 'JlptDashboard' });
         return;
     }
+
+    // Set level-specific duration
+    timeRemaining.value = getLevelDuration(level.value);
+
     startTimer();
 });
 

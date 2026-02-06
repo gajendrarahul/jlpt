@@ -20,4 +20,8 @@ export default {
     getHistory() {
         return apiService.get("/jlpt/history");
     },
+
+    getUnlockedLevels() {
+        return apiService.get("/jlpt/unlocked-levels");
+    },
 };

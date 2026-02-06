@@ -9,9 +9,21 @@
                     v-for="level in levels"
                     :key="level"
                     @click="startExam(level)"
-                    class="px-8 py-4 text-lg font-bold bg-gradient-to-r from-blue-500 to-purple-600 text-white border-none rounded-lg cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-95"
+                    :disabled="!isUnlocked(level)"
+                    :class="[
+                        'px-8 py-4 text-lg font-bold border-none rounded-lg transition-all relative group',
+                        isUnlocked(level)
+                            ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white cursor-pointer hover:-translate-y-0.5 hover:shadow-lg active:scale-95'
+                            : 'bg-gray-200 text-gray-400 cursor-not-allowed grayscale'
+                    ]"
                 >
-                    {{ level }}
+                    <span class="flex items-center gap-2">
+                        {{ level }}
+                        <span v-if="!isUnlocked(level)" class="text-sm">🔒</span>
+                    </span>
+                    <div v-if="!isUnlocked(level)" class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                        Pass {{ levels[levels.indexOf(level) - 1] }} to unlock
+                    </div>
                 </button>
             </div>
         </div>
@@ -24,14 +36,23 @@
                         <tr class="bg-gray-100">
                             <th class="p-3 text-left font-bold border-b border-gray-300">Level</th>
                             <th class="p-3 text-left font-bold border-b border-gray-300">Score</th>
+                            <th class="p-3 text-left font-bold border-b border-gray-300">Status</th>
                             <th class="p-3 text-left font-bold border-b border-gray-300">Date</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="exam in history" :key="exam.id" class="hover:bg-gray-50">
-                            <td class="p-3 border-b border-gray-200">{{ exam.level }}</td>
-                            <td class="p-3 border-b border-gray-200">{{ exam.total_score }}</td>
-                            <td class="p-3 border-b border-gray-200">{{ formatDate(exam.completed_at) }}</td>
+                            <td class="p-3 border-b border-gray-200 font-bold text-indigo-600">{{ exam.level }}</td>
+                            <td class="p-3 border-b border-gray-200">{{ exam.total_score }} / 30</td>
+                            <td class="p-3 border-b border-gray-200">
+                                <span :class="[
+                                    'px-2 py-1 rounded text-xs font-bold uppercase',
+                                    exam.status === 'passed' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                                ]">
+                                    {{ exam.status }}
+                                </span>
+                            </td>
+                            <td class="p-3 border-b border-gray-200 text-gray-500">{{ formatDate(exam.completed_at) }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -48,17 +69,28 @@ import jlptService from '../services/jlptService';
 const router = useRouter();
 const levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const history = ref([]);
+const unlockedLevels = ref(['N5']);
 
-const loadHistory = async () => {
+const loadData = async () => {
     try {
-        const response = await jlptService.getHistory();
-        history.value = response;
+        const [historyRes, unlockedRes] = await Promise.all([
+            jlptService.getHistory(),
+            jlptService.getUnlockedLevels()
+        ]);
+        history.value = historyRes;
+        unlockedLevels.value = unlockedRes;
     } catch (error) {
-        console.error('Failed to load history:', error);
+        console.error('Failed to load data:', error);
     }
 };
 
+const isUnlocked = (level) => {
+    return unlockedLevels.value.includes(level);
+};
+
 const startExam = async (level) => {
+    if (!isUnlocked(level)) return;
+
     try {
         const response = await jlptService.startExam(level);
 
@@ -72,7 +104,11 @@ const startExam = async (level) => {
         router.push({ name: 'JlptExam' });
     } catch (error) {
         console.error('Failed to start exam:', error);
-        alert('Failed to start exam. Please try again.');
+        if (error.response && error.response.status === 403) {
+            alert(error.response.data.message);
+        } else {
+            alert('Failed to start exam. Please try again.');
+        }
     }
 };
 
@@ -81,6 +117,6 @@ const formatDate = (dateString) => {
 };
 
 onMounted(() => {
-    loadHistory();
+    loadData();
 });
 </script>

@@ -52,9 +52,11 @@ class JlptSeeder extends Seeder
             $question = JlptQuestion::create([
                 'level'     => $level,
                 'section'   => $qData['section'],
+                'type'      => $qData['type'] ?? 'standard',
                 'content'   => $qData['content'],
                 'marks'     => 1,
                 'media_url' => $qData['media_url'] ?? null,
+                'metadata'  => $qData['metadata'] ?? null,
             ]);
 
             // Create the Options

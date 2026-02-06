@@ -7,130 +7,217 @@ print('Generating realistic JLPT questions...')
 # ==================== VOCABULARY DATABASE ====================
 vocabulary_db = {
     'N5': [
-        {"word": "あさごはん", "reading": "あさごはん", "meaning": "breakfast"},
-        {"word": "会社員", "reading": "かいしゃいん", "meaning": "company employee"},
-        {"word": "先生", "reading": "せんせい", "meaning": "teacher"},
-        {"word": "学生", "reading": "がくせい", "meaning": "student"},
-        {"word": "教室", "reading": "きょうしつ", "meaning": "classroom"},
-        {"word": "図書館", "reading": "としょかん", "meaning": "library"},
-        {"word": "手紙", "reading": "てがみ", "meaning": "letter"},
-        {"word": "切符", "reading": "きっぷ", "meaning": "ticket"},
-        {"word": "自動車", "reading": "じどうしゃ", "meaning": "automobile"},
-        {"word": "食べ物", "reading": "たべもの", "meaning": "food"},
-        {"word": "飲み物", "reading": "のみもの", "meaning": "beverage"},
-        {"word": "買い物", "reading": "かいもの", "meaning": "shopping"},
-        {"word": "新聞", "reading": "しんぶん", "meaning": "newspaper"},
-        {"word": "雑誌", "reading": "ざっし", "meaning": "magazine"},
-        {"word": "写真", "reading": "しゃしん", "meaning": "photograph"},
-        {"word": "音楽", "reading": "おんがく", "meaning": "music"},
-        {"word": "映画", "reading": "えいが", "meaning": "movie"},
-        {"word": "天気", "reading": "てんき", "meaning": "weather"},
-        {"word": "病院", "reading": "びょういん", "meaning": "hospital"},
-        {"word": "銀行", "reading": "ぎんこう", "meaning": "bank"},
+        {"word": "あさごはん", "reading": "あさごはん", "category": "object"},
+        {"word": "かいしゃいん", "reading": "かいしゃいん", "category": "people"},
+        {"word": "先生", "reading": "せんせい", "category": "people"}, # Basic N5 Kanji
+        {"word": "学生", "reading": "がくせい", "category": "people"}, # Basic N5 Kanji
+        {"word": "きょうしつ", "reading": "きょうしつ", "category": "place"},
+        {"word": "としょかん", "reading": "としょかん", "category": "place"},
+        {"word": "てがみ", "reading": "てがみ", "category": "object"},
+        {"word": "きっぷ", "reading": "きっぷ", "category": "object"},
+        {"word": "じどうしゃ", "reading": "じどうしゃ", "category": "object"},
+        {"word": "たべもの", "reading": "たべもの", "category": "object"},
+        {"word": "のみもの", "reading": "のみもの", "category": "object"},
+        {"word": "かいもの", "reading": "かいもの", "category": "action"},
+        {"word": "しんぶん", "reading": "しんぶん", "category": "object"},
+        {"word": "ざっし", "reading": "ざっし", "category": "object"},
+        {"word": "しゃしん", "reading": "しゃしん", "category": "object"},
+        {"word": "おんがく", "reading": "おんがく", "category": "object"},
+        {"word": "えいが", "reading": "えいが", "category": "object"},
+        {"word": "てんき", "reading": "てんき", "category": "nature"},
+        {"word": "びょういん", "reading": "びょういん", "category": "place"},
+        {"word": "ぎんこう", "reading": "ぎんこう", "category": "place"},
+        {"word": "山", "reading": "やま", "category": "nature"},
+        {"word": "川", "reading": "かわ", "category": "nature"},
+        {"word": "日曜日", "reading": "にちようび", "category": "time"},
+        {"word": "一", "reading": "いち", "category": "number"},
+        {"word": "二", "reading": "に", "category": "number"},
+        {"word": "三", "reading": "さん", "category": "number"},
+        {"word": "人", "reading": "ひと", "category": "people"},
+        {"word": "本", "reading": "ほん", "category": "object"},
     ],
     'N4': [
-        {"word": "安全", "reading": "あんぜん", "meaning": "safety"},
-        {"word": "一生懸命", "reading": "いっしょうけんめい", "meaning": "with utmost effort"},
-        {"word": "受付", "reading": "うけつけ", "meaning": "reception"},
-        {"word": "屋上", "reading": "おくじょう", "meaning": "rooftop"},
-        {"word": "急行", "reading": "きゅうこう", "meaning": "express train"},
-        {"word": "講義", "reading": "こうぎ", "meaning": "lecture"},
-        {"word": "事務所", "reading": "じむしょ", "meaning": "office"},
-        {"word": "心配", "reading": "しんぱい", "meaning": "worry"},
-        {"word": "適当", "reading": "てきとう", "meaning": "appropriate"},
-        {"word": "放送", "reading": "ほうそう", "meaning": "broadcast"},
-        {"word": "経験", "reading": "けいけん", "meaning": "experience"},
-        {"word": "失敗", "reading": "しっぱい", "meaning": "failure"},
-        {"word": "成功", "reading": "せいこう", "meaning": "success"},
-        {"word": "準備", "reading": "じゅんび", "meaning": "preparation"},
-        {"word": "予定", "reading": "よてい", "meaning": "plan/schedule"},
-        {"word": "約束", "reading": "やくそく", "meaning": "promise"},
-        {"word": "連絡", "reading": "れんらく", "meaning": "contact"},
-        {"word": "都合", "reading": "つごう", "meaning": "convenience"},
-        {"word": "趣味", "reading": "しゅみ", "meaning": "hobby"},
-        {"word": "習慣", "reading": "しゅうかん", "meaning": "habit"},
+        {"word": "安全", "reading": "あんぜん", "category": "concept"},
+        {"word": "注意", "reading": "ちゅうい", "category": "action"},
+        {"word": "受付", "reading": "うけつけ", "category": "place"},
+        {"word": "屋上", "reading": "おくじょう", "category": "place"},
+        {"word": "急行", "reading": "きゅうこう", "category": "object"},
+        {"word": "講義", "reading": "こうぎ", "category": "action"},
+        {"word": "事務所", "reading": "じむしょ", "category": "place"},
+        {"word": "心配", "reading": "しんぱい", "category": "concept"},
+        {"word": "適当", "reading": "てきとう", "category": "concept"},
+        {"word": "放送", "reading": "ほうそう", "category": "action"},
+        {"word": "経験", "reading": "けいけん", "category": "concept"},
+        {"word": "失敗", "reading": "しっぱい", "category": "concept"},
+        {"word": "成功", "reading": "せいこう", "category": "concept"},
+        {"word": "準備", "reading": "じゅんび", "category": "action"},
+        {"word": "予定", "reading": "よてい", "category": "concept"},
+        {"word": "約束", "reading": "やくそく", "category": "concept"},
+        {"word": "連絡", "reading": "れんらく", "category": "action"},
+        {"word": "都合", "reading": "つごう", "category": "concept"},
+        {"word": "趣味", "reading": "しゅみ", "category": "concept"},
+        {"word": "習慣", "reading": "しゅうかん", "category": "concept"},
+        {"word": "建物", "reading": "たてもの", "category": "place"},
+        {"word": "場所", "reading": "ばしょ", "category": "place"},
+        {"word": "発明", "reading": "はつめい", "category": "action"},
+        {"word": "旅館", "reading": "りょかん", "category": "place"},
+        {"word": "予習", "reading": "よしゅう", "category": "action"},
+        {"word": "復習", "reading": "ふくしゅう", "category": "action"},
     ],
     'N3': [
-        {"word": "意識", "reading": "いしき", "meaning": "consciousness/awareness"},
-        {"word": "傾向", "reading": "けいこう", "meaning": "tendency"},
-        {"word": "具体的", "reading": "ぐたいてき", "meaning": "concrete/specific"},
-        {"word": "効率", "reading": "こうりつ", "meaning": "efficiency"},
-        {"word": "判断", "reading": "はんだん", "meaning": "judgment"},
-        {"word": "冷静", "reading": "れいせい", "meaning": "calm"},
-        {"word": "複雑", "reading": "ふくざつ", "meaning": "complex"},
-        {"word": "発見", "reading": "はっけん", "meaning": "discovery"},
-        {"word": "普及", "reading": "ふきゅう", "meaning": "spread/diffusion"},
-        {"word": "満足", "reading": "まんぞく", "meaning": "satisfaction"},
-        {"word": "批判", "reading": "ひはん", "meaning": "criticism"},
-        {"word": "評価", "reading": "ひょうか", "meaning": "evaluation"},
-        {"word": "影響", "reading": "えいきょう", "meaning": "influence"},
-        {"word": "原因", "reading": "げんいん", "meaning": "cause"},
-        {"word": "結果", "reading": "けっか", "meaning": "result"},
-        {"word": "現象", "reading": "げんしょう", "meaning": "phenomenon"},
-        {"word": "状況", "reading": "じょうきょう", "meaning": "situation"},
-        {"word": "条件", "reading": "じょうけん", "meaning": "condition"},
-        {"word": "程度", "reading": "ていど", "meaning": "degree/extent"},
-        {"word": "範囲", "reading": "はんい", "meaning": "range/scope"},
+        {"word": "意識", "reading": "いしき", "category": "concept"},
+        {"word": "傾向", "reading": "けいこう", "category": "concept"},
+        {"word": "具体的", "reading": "ぐたいてき", "category": "concept"},
+        {"word": "効率", "reading": "こうりつ", "category": "concept"},
+        {"word": "判断", "reading": "はんだん", "category": "action"},
+        {"word": "冷静", "reading": "れいせい", "category": "concept"},
+        {"word": "複雑", "reading": "ふくざつ", "category": "concept"},
+        {"word": "発見", "reading": "はっけん", "category": "action"},
+        {"word": "普及", "reading": "ふきゅう", "category": "concept"},
+        {"word": "満足", "reading": "まんぞく", "category": "concept"},
+        {"word": "批判", "reading": "ひはん", "category": "action"},
+        {"word": "評価", "reading": "ひょうか", "category": "action"},
+        {"word": "影響", "reading": "えいきょう", "category": "concept"},
+        {"word": "原因", "reading": "げんいん", "category": "concept"},
+        {"word": "結果", "reading": "けっか", "category": "concept"},
+        {"word": "現象", "reading": "げんしょう", "category": "concept"},
+        {"word": "状況", "reading": "じょうきょう", "category": "concept"},
+        {"word": "条件", "reading": "じょうけん", "category": "concept"},
+        {"word": "程度", "reading": "ていど", "category": "concept"},
+        {"word": "範囲", "reading": "はんい", "category": "concept"},
+        {"word": "希望", "reading": "きぼう", "category": "concept"},
+        {"word": "責任", "reading": "せきにん", "category": "concept"},
+        {"word": "目的", "reading": "もくてき", "category": "concept"},
     ],
     'N2': [
-        {"word": "概念", "reading": "がいねん", "meaning": "concept"},
-        {"word": "著しい", "reading": "いちじるしい", "meaning": "remarkable"},
-        {"word": "妥当", "reading": "だとう", "meaning": "valid/appropriate"},
-        {"word": "顕著", "reading": "けんちょ", "meaning": "remarkable/striking"},
-        {"word": "潜在", "reading": "せんざい", "meaning": "potential/latent"},
-        {"word": "顧客", "reading": "こきゃく", "meaning": "customer/client"},
-        {"word": "企画", "reading": "きかく", "meaning": "planning/project"},
-        {"word": "戦略", "reading": "せんりゃく", "meaning": "strategy"},
-        {"word": "方針", "reading": "ほうしん", "meaning": "policy"},
-        {"word": "根拠", "reading": "こんきょ", "meaning": "basis/grounds"},
-        {"word": "見解", "reading": "けんかい", "meaning": "opinion/view"},
-        {"word": "推測", "reading": "すいそく", "meaning": "inference"},
-        {"word": "仮定", "reading": "かてい", "meaning": "assumption"},
-        {"word": "従来", "reading": "じゅうらい", "meaning": "conventional"},
-        {"word": "顕在", "reading": "けんざい", "meaning": "actual/manifest"},
-        {"word": "普遍", "reading": "ふへん", "meaning": "universal"},
-        {"word": "抽象", "reading": "ちゅうしょう", "meaning": "abstract"},
-        {"word": "本質", "reading": "ほんしつ", "meaning": "essence"},
-        {"word": "象徴", "reading": "しょうちょう", "meaning": "symbol"},
-        {"word": "慣例", "reading": "かんれい", "meaning": "custom/convention"},
+        {"word": "概念", "reading": "がいねん", "category": "concept"},
+        {"word": "著しい", "reading": "いちじるしい", "category": "nature"},
+        {"word": "妥当", "reading": "だとう", "category": "concept"},
+        {"word": "顕著", "reading": "けんちょ", "category": "concept"},
+        {"word": "潜在", "reading": "せんざい", "category": "concept"},
+        {"word": "顧客", "reading": "こきゃく", "category": "people"},
+        {"word": "企画", "reading": "きかく", "category": "action"},
+        {"word": "戦略", "reading": "せん戦略", "category": "concept"},
+        {"word": "方針", "reading": "ほうしん", "category": "concept"},
+        {"word": "根拠", "reading": "こんきょ", "category": "concept"},
+        {"word": "見解", "reading": "けんかい", "category": "concept"},
+        {"word": "推測", "reading": "すいそく", "category": "action"},
+        {"word": "仮定", "reading": "かてい", "category": "concept"},
+        {"word": "従来", "reading": "じゅうらい", "category": "time"},
+        {"word": "顕在", "reading": "けんざい", "category": "concept"},
+        {"word": "普遍", "reading": "ふへん", "category": "concept"},
+        {"word": "抽象", "reading": "ちゅうしょう", "category": "concept"},
+        {"word": "本質", "reading": "ほんしつ", "category": "concept"},
+        {"word": "象徴", "reading": "しょうちょう", "category": "concept"},
+        {"word": "慣例", "reading": "かんれい", "category": "concept"},
+        {"word": "維持", "reading": "いじ", "category": "action"},
+        {"word": "把握", "reading": "はあく", "category": "action"},
+        {"word": "反映", "reading": "はんえい", "category": "action"},
     ],
     'N1': [
-        {"word": "顕微鏡", "reading": "けんびきょう", "meaning": "microscope"},
-        {"word": "曖昧", "reading": "あいまい", "meaning": "ambiguous"},
-        {"word": "憂鬱", "reading": "ゆううつ", "meaning": "melancholy"},
-        {"word": "矛盾", "reading": "むじゅん", "meaning": "contradiction"},
-        {"word": "倫理", "reading": "りんり", "meaning": "ethics"},
-        {"word": "懸念", "reading": "けねん", "meaning": "concern/apprehension"},
-        {"word": "顕著", "reading": "けんちょ", "meaning": "conspicuous"},
-        {"word": "斬新", "reading": "ざんしん", "meaning": "novel/innovative"},
-        {"word": "卓越", "reading": "たくえつ", "meaning": "excellence"},
-        {"word": "逸脱", "reading": "いつだつ", "meaning": "deviation"},
-        {"word": "排他", "reading": "はいた", "meaning": "exclusion"},
-        {"word": "包括", "reading": "ほうかつ", "meaning": "comprehensive"},
-        {"word": "煩雑", "reading": "はんざつ", "meaning": "complicated"},
-        {"word": "繊細", "reading": "せんさい", "meaning": "delicate"},
-        {"word": "緻密", "reading": "ちみつ", "meaning": "minute/detailed"},
-        {"word": "洗練", "reading": "せんれん", "meaning": "refinement"},
-        {"word": "劇的", "reading": "げきてき", "meaning": "dramatic"},
-        {"word": "顕在化", "reading": "けんざいか", "meaning": "actualization"},
-        {"word": "顕彰", "reading": "けんしょう", "meaning": "commendation"},
-        {"word": "潜伏", "reading": "せんぷく", "meaning": "concealment"},
+        {"word": "顕微鏡", "reading": "けんびきょう", "category": "object"},
+        {"word": "曖昧", "reading": "あいまい", "category": "concept"},
+        {"word": "憂鬱", "reading": "ゆううつ", "category": "concept"},
+        {"word": "矛盾", "reading": "むじゅん", "category": "concept"},
+        {"word": "倫理", "reading": "りんり", "category": "concept"},
+        {"word": "懸念", "reading": "けねん", "category": "concept"},
+        {"word": "顕著", "reading": "けんちょ", "category": "concept"},
+        {"word": "斬新", "reading": "ざんしん", "category": "concept"},
+        {"word": "卓越", "reading": "たくえつ", "category": "concept"},
+        {"word": "逸脱", "reading": "いつだつ", "category": "action"},
+        {"word": "排他", "reading": "はいた", "category": "concept"},
+        {"word": "包括", "reading": "ほうかつ", "category": "concept"},
+        {"word": "煩雑", "reading": "はんざつ", "category": "concept"},
+        {"word": "繊細", "reading": "せんさい", "category": "concept"},
+        {"word": "緻密", "reading": "ちみつ", "category": "concept"},
+        {"word": "洗練", "reading": "せんれん", "category": "concept"},
+        {"word": "劇的", "reading": "げきてき", "category": "concept"},
+        {"word": "顕在化", "reading": "けんざいか", "category": "action"},
+        {"word": "顕彰", "reading": "けんしょう", "category": "action"},
+        {"word": "潜伏", "reading": "せんぷく", "category": "action"},
+        {"word": "乖離", "reading": "かいり", "category": "concept"},
+        {"word": "凄惨", "reading": "せいさん", "category": "concept"},
+        {"word": "蹂躙", "reading": "じゅうりん", "category": "action"},
     ],
+}
+
+# ==================== SENTENCE TEMPLATES ====================
+sentence_templates = {
+    'N5': {
+        'people': [
+            "あそこに ＿＿＿＿＿＿が います。",
+            "＿＿＿＿＿＿に 日本語を ならいました。",
+            "わたしの かぞくに ＿＿＿＿＿＿は いません。",
+        ],
+        'place': [
+            "あした、＿＿＿＿＿＿へ いきます。",
+            "＿＿＿＿＿＿で 本を よみました。",
+            "この ＿＿＿＿＿＿は とても きれいですね。",
+        ],
+        'object': [
+            "つくえの うえに ＿＿＿＿＿＿が あります。",
+            "＿＿＿＿＿＿を かいました。",
+            "それは わたしの ＿＿＿＿＿＿です。",
+        ],
+        'action': [
+            "きのうは ＿＿＿＿＿＿へ いきました。",
+            "いっしょに ＿＿＿＿＿＿を しませんか。",
+            "＿＿＿＿＿＿は たのしいです。",
+        ],
+        'nature': [
+            "＿＿＿＿＿＿が すきです。",
+            "きょうの ＿＿＿＿＿＿は いいですね。",
+            "＿＿＿＿＿＿を みました。",
+        ],
+        'time': [
+            "＿＿＿＿＿＿は やすみです。",
+            "＿＿＿＿＿＿に ともだちと あそびます。",
+            "＿＿＿＿＿＿まで 日本語を べんきょうしました。",
+        ],
+        'default': [
+            "＿＿＿＿＿＿を しっていますか。",
+            "＿＿＿＿＿＿は どこですか。",
+        ]
+    },
+    'N4': {
+        'action': [
+            "テストの ＿＿＿＿＿＿を してください。",
+            "部長に ＿＿＿＿＿＿するのを 忘れていました。",
+            "＿＿＿＿＿＿したほうが いいですよ。",
+        ],
+        'concept': [
+            "今回の ＿＿＿＿＿＿は 何ですか。",
+            "＿＿＿＿＿＿は 大切な ことです。",
+            "あまり ＿＿＿＿＿＿しないで ください。",
+        ],
+        'place': [
+            "この ＿＿＿＿＿＿は 誰も いません。",
+            "いい ＿＿＿＿＿＿を 見つけました。",
+        ],
+        'default': [
+            "＿＿＿＿＿＿について 教えてください。",
+        ]
+    },
+    'default': [
+        "この問題の＿＿＿＿＿＿を教えてください。",
+        "＿＿＿＿＿＿について調査する必要があります。",
+        "＿＿＿＿＿＿を考慮してください。",
+    ]
 }
 
 # ==================== GRAMMAR DATABASE ====================
 grammar_db = {
     'N5': [
-        {"pattern": "は", "sentence": "わたし＿＿学生です。", "options": ["は", "が", "を", "に"]},
-        {"pattern": "を", "sentence": "毎日ごはん＿＿食べます。", "options": ["を", "に", "で", "へ"]},
-        {"pattern": "に", "sentence": "明日学校＿＿行きます。", "options": ["に", "へ", "を", "で"]},
-        {"pattern": "の", "sentence": "これは私＿＿本です。", "options": ["の", "が", "は", "を"]},
-        {"pattern": "で", "sentence": "レストラン＿＿食事します。", "options": ["で", "に", "を", "へ"]},
-        {"pattern": "から", "sentence": "9時＿＿5時まで働きます。", "options": ["から", "まで", "に", "で"]},
-        {"pattern": "と", "sentence": "友達＿＿映画を見ます。", "options": ["と", "や", "に", "を"]},
-        {"pattern": "が", "sentence": "私＿＿好きです。", "options": ["が", "を", "は", "に"]},
-        {"pattern": "も", "sentence": "私＿＿学生です。", "options": ["も", "は", "が", "を"]},
-        {"pattern": "ね", "sentence": "今日はいい天気です＿＿。", "options": ["ね", "よ", "か", "な"]},
+        {"pattern": "は", "sentence": "わたし＿＿がくせいです。", "options": ["は", "が", "を", "に"]},
+        {"pattern": "を", "sentence": "まいにち ごはん＿＿たべます。", "options": ["を", "に", "で", "へ"]},
+        {"pattern": "に", "sentence": "あした 学校（がっこう）＿＿行（い）きます。", "options": ["に", "へ", "を", "で"]},
+        {"pattern": "の", "sentence": "これは 私（わたし）＿＿ 本（ほん）です。", "options": ["の", "が", "は", "を"]},
+        {"pattern": "で", "sentence": "レストラン＿＿食事（しょくじ）します。", "options": ["で", "に", "を", "へ"]},
+        {"pattern": "から", "sentence": "9時（じ）＿＿ 5時（じ）まで はたらきます。", "options": ["から", "まで", "に", "で"]},
+        {"pattern": "と", "sentence": "ともだち＿＿ 映画（えいが）を みます。", "options": ["と", "や", "に", "を"]},
+        {"pattern": "が", "sentence": "わたし＿＿ みずが すきです。", "options": ["が", "を", "は", "に"]},
+        {"pattern": "も", "sentence": "わたし＿＿ がくせいです。", "options": ["も", "は", "が", "を"]},
+        {"pattern": "ね", "sentence": "きょうは いい てんきですね＿＿。", "options": ["ね", "よ", "か", "な"]},
     ],
     'N4': [
         {"pattern": "ほうがいい", "sentence": "早く寝た＿＿＿＿＿。", "options": ["ほうがいい", "つもりだ", "ことがある", "ようだ"]},
@@ -186,16 +273,16 @@ grammar_db = {
 reading_passages = {
     'N5': [
         {
-            "passage": "田中さんは会社員です。毎日7時に起きます。朝ごはんを食べて、8時に家を出ます。会社は9時から5時までです。",
-            "question": "田中さんは何時に家を出ますか。",
-            "options": ["7時", "8時", "9時", "5時"],
-            "correct": "8時"
+            "passage": "田中（たなか）さんは かいしゃいんです。まいにち 7時（じ）に おきます。あさごはんを たべて、8時（じ）に いえを でます。かいしゃは 9時（じ）から 5時（じ）までです。",
+            "question": "田中（たなか）さんは 何時（なんじ）に いえを でますか。",
+            "options": ["7時（じ）", "8時（じ）", "9時（じ）", "5時（じ）"],
+            "correct": "8時（じ）"
         },
         {
-            "passage": "私の部屋には机とベッドがあります。机の上にパソコンがあります。ベッドの横に本棚があります。",
-            "question": "パソコンはどこにありますか。",
-            "options": ["机の上", "ベッドの上", "本棚の中", "部屋の外"],
-            "correct": "机の上"
+            "passage": "わたしのお部屋（へや）には つくえと ベッドがあります。つくえの 上（うえ）に パソコンがあります。ベッドの よこに 本棚（ほんだな）があります。",
+            "question": "パソコンは どこに ありますか。",
+            "options": ["つくえの 上（うえ）", "ベッドの 上（うえ）", "本棚（ほんだな）の 中（なか）", "お部屋（へや）の 外（そと）"],
+            "correct": "つくえの 上（うえ）"
         },
     ],
     'N4': [
@@ -260,18 +347,18 @@ reading_passages = {
 listening_scenarios = {
     'N5': [
         {
-            "scenario": "駅のアナウンス",
-            "transcript": "次は東京、東京です。出口は左側です。",
-            "question": "出口はどちら側ですか。",
-            "options": ["右側", "左側", "前", "後ろ"],
-            "correct": "左側"
+            "scenario": "駅（えき）の アナウンス",
+            "transcript": "つぎは 東京（とうきょう）、東京（とうきょう）です。出口（でぐち）は 左側（ひだりがわ）です。",
+            "question": "出口（でぐち）は どちら側（がわ）ですか。",
+            "options": ["右側（みぎがわ）", "左側（ひだりがわ）", "前（まえ）", "後（うしろ）"],
+            "correct": "左側（ひだりがわ）"
         },
         {
-            "scenario": "レストランでの会話",
-            "transcript": "A: すみません、水をください。 B: はい、かしこまりました。",
-            "question": "Aさんは何を頼みましたか。",
-            "options": ["コーヒー", "お茶", "水", "ジュース"],
-            "correct": "水"
+            "scenario": "レストランでの かいわ",
+            "transcript": "A: すみません、水（みず）を ください。 B: はい、かしこまりました。",
+            "question": "Aさんは 何（なに）を たのみましたか。",
+            "options": ["コーヒー", "お茶（ちゃ）", "水（みず）", "ジュース"],
+            "correct": "水（みず）"
         },
     ],
     'N4': [
@@ -342,31 +429,132 @@ listening_scenarios = {
 
 # ==================== QUESTION GENERATION FUNCTIONS ====================
 
-def generate_vocabulary_questions(level, count=100):
-    """Generate vocabulary questions for a given level."""
+def generate_vocabulary_questions(level, count=25):
+    """Generate vocabulary questions with improved variety using templates."""
     questions = []
     words = vocabulary_db.get(level, vocabulary_db['N5'])
+
+    # Prompt variations
+    prompts_mondai1 = [
+        "「{}」の読み方として最も適切なものを選んでください。",
+        "下線部「{}」の言葉はどう読みますか。",
+        "次の漢字「{}」の読み方を１つ選んでください。",
+    ]
+    prompts_mondai_context = [
+        "（　　）に入る最も適切なものを選んでください。",
+        "（　　）に何が入りますか。一番いいものをえらんでください。",
+        "文の（　　）に入れるのに最もよいものを１つえらびなさい。",
+    ]
 
     for i in range(count):
         word_data = words[i % len(words)]
 
-        # Generate distractors (wrong meanings)
-        all_meanings = [w['meaning'] for w in words if w != word_data]
-        random.shuffle(all_meanings)
-        distractors = all_meanings[:3]
+        # Mondai 1 Pattern: Kanji Reading
+        if i % 2 == 0:
+            other_readings = [w['reading'] for w in words if w['reading'] != word_data['reading']]
+            random.shuffle(other_readings)
+            distractors = other_readings[:3]
 
-        # Create options
-        options = [{"text": word_data['meaning'], "is_correct": True}]
-        for d in distractors:
-            options.append({"text": d, "is_correct": False})
-        random.shuffle(options)
+            options = [{"text": word_data['reading'], "is_correct": True}]
+            for d in distractors:
+                options.append({"text": d, "is_correct": False})
+            random.shuffle(options)
+
+            prompt = random.choice(prompts_mondai1).format(word_data['word'])
+            questions.append({
+                "section": "vocabulary",
+                "type": "standard",
+                "content": prompt,
+                "media_url": None,
+                "options": options
+            })
+
+        # Mondai Context Pattern
+        else:
+            other_words = [w['word'] for w in words if w['word'] != word_data['word']]
+            random.shuffle(other_words)
+            distractors = other_words[:3]
+
+            options = [{"text": word_data['word'], "is_correct": True}]
+            for d in distractors:
+                options.append({"text": d, "is_correct": False})
+            random.shuffle(options)
+
+            # Select template based on level and category
+            level_templates = sentence_templates.get(level, sentence_templates['default'])
+            category = word_data.get('category', 'default')
+
+            if isinstance(level_templates, dict):
+                templates = level_templates.get(category, level_templates.get('default', sentence_templates['default']))
+            else:
+                templates = level_templates
+
+            sentence = random.choice(templates)
+            prompt = random.choice(prompts_mondai_context)
+
+            # Combine prompt and sentence
+            content = f"{prompt}\n{sentence}"
+
+            questions.append({
+                "section": "vocabulary",
+                "type": "standard",
+                "content": content,
+                "media_url": None,
+                "options": options
+            })
+
+    return questions
+
+def generate_star_questions(level, count=20):
+    """Generate 'Star Questions' (Sentence Composition) where user identifies the 3rd segment."""
+    questions = []
+    # Simplified patterns for demonstration
+    if level == 'N5':
+        grammar_patterns = [
+            {"full": "きのうは ともだちと えいがを みに いきました。", "segments": ["きのうは", "ともだちと", "えいがを", "みに"], "final": "いきました。"},
+            {"full": "この くすりを のんでから ねて ください。", "segments": ["この", "くすりを", "のんでから", "ねて"], "final": "ください。"},
+            {"full": "田中（たなか）さんは かいしゃに いく とちゅうで 本（ほん）を かいました。", "segments": ["田中（たなか）さんは", "かいしゃに", "いく", "とちゅうで"], "final": "本（ほん）を かいました。"},
+            {"full": "日本語（にほんご）の べんきょうを はじめてから 3ヶ月（さんかげつ）に なります。", "segments": ["日本語（にほんご）の", "べんきょうを", "はじめてから", "3ヶ月（さんかげつ）に"], "final": "なります。"},
+        ]
+    else:
+        grammar_patterns = [
+            {"full": "昨日は 友達と 映画を 見に 行きました。", "segments": ["昨日は", "友達と", "映画を", "見に"], "final": "行きました。"},
+            {"full": "この 薬を 飲んでから 寝て ください。", "segments": ["この", "薬を", "飲んでから", "寝て"], "final": "ください。"},
+            {"full": "田中さんは 会社に 行く 途中で 本を 買いました。", "segments": ["田中さんは", "会社に", "行く", "途中で"], "final": "本を 買いました。"},
+            {"full": "日本語の 勉強を はじめてから 3ヶ月に なります。", "segments": ["日本語の", "勉強を", "はじめてから", "3ヶ月に"], "final": "なります。"},
+        ]
+
+    for i in range(count):
+        pattern = grammar_patterns[i % len(grammar_patterns)]
+        segments = pattern['segments'].copy()
+        correct_order = segments.copy()
+
+        # Shuffle segments for options
+        options_text = segments.copy()
+        random.shuffle(options_text)
+
+        # The question asks for the part that goes in the 3rd position (marked with *)
+        # Form: [__] [__] [*] [__] [Final]
+        target_segment = correct_order[2] # 3rd position (0-indexed is 2)
+
+        options = []
+        for text in options_text:
+            options.append({
+                "text": text,
+                "is_correct": (text == target_segment)
+            })
 
         questions.append({
-            "section": "vocabulary",
-            "content": f"「{word_data['word']}」の意味として最も適切なものを選んでください。",
-            "reading": word_data['reading'],
+            "section": "grammar",
+            "type": "star_question",
+            "content": f"次の文の ★ に入る最も適切なものを選んでください。\n\n（　　）　（　　）　（　★　）　（　　）　{pattern['final']}",
             "media_url": None,
-            "options": options
+            "options": options,
+            "metadata": {
+                "segments": segments,
+                "correct_order": correct_order,
+                "star_index": 2
+            }
         })
 
     return questions
@@ -394,6 +582,7 @@ def generate_grammar_questions(level, count=100):
 
         questions.append({
             "section": "grammar",
+            "type": "standard",
             "content": f"次の文の（　　）に入る最も適切なものを選んでください。\n{sentence}",
             "media_url": None,
             "options": options
@@ -402,28 +591,65 @@ def generate_grammar_questions(level, count=100):
     return questions
 
 def generate_reading_questions(level, count=100):
-    """Generate reading comprehension questions for a given level."""
+    """Generate reading comprehension questions, including 'Information Retrieval'."""
     questions = []
     passages = reading_passages.get(level, reading_passages['N5'])
 
+    # Information Retrieval specific data (Japanese only)
+    info_retrieval_data = [
+        {
+            "title": "夏祭りのお知らせ",
+            "content": "夏祭りのお知らせ\n日時：8月15日 13:00〜20:00\n場所：さくら公園\n参加費：無料",
+            "question": "お祭りは何時に終わりますか。",
+            "options": ["13:00", "15:00", "20:00", "8月15日"],
+            "correct": "20:00",
+            "image": "https://jlpt-media.s3.amazonaws.com/samples/festival_flyer.jpg"
+        },
+        {
+            "title": "電車のじこくひょう",
+            "content": "東京駅発\n9:00 特急\n9:15 普通\n9:30 特急",
+            "question": "9:15の電車は何ですか。",
+            "options": ["特急", "普通", "地下鉄", "バス"],
+            "correct": "普通",
+            "image": "https://jlpt-media.s3.amazonaws.com/samples/train_schedule.png"
+        }
+    ]
+
     for i in range(count):
-        passage_data = passages[i % len(passages)]
+        if i % 5 == 0: # Information Retrieval
+            data = info_retrieval_data[i % len(info_retrieval_data)]
+            options = []
+            for opt in data['options']:
+                options.append({
+                    "text": opt,
+                    "is_correct": (opt == data['correct'])
+                })
+            random.shuffle(options)
 
-        # Create options
-        options = []
-        for opt in passage_data['options']:
-            options.append({
-                "text": opt,
-                "is_correct": (opt == passage_data['correct'])
+            questions.append({
+                "section": "reading",
+                "type": "standard",
+                "content": f"【{data['title']}】\n次の資料を見て、質問に答えてください。\n\n質問: {data['question']}",
+                "media_url": data['image'],
+                "options": options
             })
-        random.shuffle(options)
+        else:
+            passage_data = passages[i % len(passages)]
+            options = []
+            for opt in passage_data['options']:
+                options.append({
+                    "text": opt,
+                    "is_correct": (opt == passage_data['correct'])
+                })
+            random.shuffle(options)
 
-        questions.append({
-            "section": "reading",
-            "content": f"次の文章を読んで、質問に答えてください。\n\n{passage_data['passage']}\n\n質問: {passage_data['question']}",
-            "media_url": None,
-            "options": options
-        })
+            questions.append({
+                "section": "reading",
+                "type": "standard",
+                "content": f"次の文章を読んで、質問に答えてください。\n\n{passage_data['passage']}\n\n質問: {passage_data['question']}",
+                "media_url": None,
+                "options": options
+            })
 
     return questions
 
@@ -444,11 +670,18 @@ def generate_listening_questions(level, count=100):
             })
         random.shuffle(options)
 
-        # Mock audio URL
-        audio_url = f"https://jlpt-audio-storage.com/{level.lower()}/listening_{i+1}.mp3"
+        # Real sample audio URLs for demonstration
+        base_urls = [
+            "https://www.w3schools.com/html/horse.mp3",
+            "https://www.soundjay.com/buttons/beep-01a.mp3",
+            "https://www.soundjay.com/buttons/button-1.mp3",
+            "https://www.soundjay.com/misc/sounds/bell-ringing-01.mp3"
+        ]
+        audio_url = random.choice(base_urls)
 
         questions.append({
             "section": "listening",
+            "type": "standard",
             "content": f"【{scenario_data['scenario']}】\n音声を聞いて、質問に答えてください。\n\n{scenario_data['question']}",
             "transcript": scenario_data['transcript'],  # For development only
             "media_url": audio_url,
@@ -458,20 +691,36 @@ def generate_listening_questions(level, count=100):
     return questions
 
 def generate_all_questions(level):
-    """Generate all question types for a given level."""
+    """Generate all question types for a given level following official Mondai structure."""
     print(f"  Generating {level} questions...")
-    all_questions = []
+    questions = []
 
-    # Generate 100 questions per section (400 total)
-    all_questions.extend(generate_vocabulary_questions(level, 100))
-    all_questions.extend(generate_grammar_questions(level, 100))
-    all_questions.extend(generate_reading_questions(level, 100))
-    all_questions.extend(generate_listening_questions(level, 100))
+    # VOCABULARY SECTION
+    # Mondai 1: Kanji Reading
+    # Mondai 2: Contextual usage (N2-N5), Orthography (N3-N5)
+    # Mondai 3: Paraphrases
+    # Mondai 4: Usage (N1-N2, N3-N4)
+    questions.extend(generate_vocabulary_questions(level, 25))
 
-    # Shuffle to mix question types
-    random.shuffle(all_questions)
+    # GRAMMAR SECTION
+    # Mondai 1: Grammar forms
+    questions.extend(generate_grammar_questions(level, 15))
+    # Mondai 2: Star Questions (Sentence Composition)
+    questions.extend(generate_star_questions(level, 10))
+    # Mondai 3: Text Grammar (Grammar in passages) - Mocked as standard grammar for now
 
-    return all_questions
+    # READING SECTION
+    # Mondai 4-7: Short, Medium, Long, Info Retrieval
+    questions.extend(generate_reading_questions(level, 15))
+
+    # LISTENING SECTION
+    # Mondai 1-5: Task-based, Key point, Quick response, etc.
+    questions.extend(generate_listening_questions(level, 15))
+
+    # We DON'T shuffle now, because official tests are ordered by Mondai
+    # Actually, the frontend might want them shuffled?
+    # No, typically JLPT is sequential. I'll keep them sequential within sections.
+    return questions
 
 # ==================== MAIN EXECUTION ====================
 

@@ -31,7 +31,7 @@ const routes = [
         props: true,
     },
     {
-        path: "/jlpt/result",
+        path: "/jlpt/result/:score/:level/:breakdown",
         name: "JlptResult",
         component: () => import("@/pages/JlptResult.vue"),
         meta: { requiresAuth: true },

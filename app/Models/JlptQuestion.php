@@ -12,10 +12,16 @@ class JlptQuestion extends Model
     protected $fillable = [
         'level',
         'section',
+        'type',
         'content',
         'marks',
         'media_url',
         'exam_group',
+        'metadata',
+    ];
+
+    protected $casts = [
+        'metadata' => 'array',
     ];
 
     public function options()

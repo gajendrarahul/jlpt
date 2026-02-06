@@ -21,4 +21,5 @@ Route::middleware('auth:api')->group(function () {
     Route::post('/jlpt/answer', [JlptController::class, 'submitAnswer']);
     Route::post('/jlpt/finish', [JlptController::class, 'finishExam']);
     Route::get('/jlpt/history', [JlptController::class, 'getHistory']);
+    Route::get('/jlpt/unlocked-levels', [JlptController::class, 'getUnlockedLevels']);
 });

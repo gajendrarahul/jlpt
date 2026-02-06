@@ -8,7 +8,22 @@
                     <span class="text-lg font-medium opacity-90 mt-2">Points</span>
                 </div>
             </div>
-            <p class="text-2xl font-semibold text-gray-600 mb-10">{{ level }} Level</p>
+            <p class="text-2xl font-semibold text-gray-600 mb-6">{{ level }} Level</p>
+
+            <div class="mb-10 text-left bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+                <h3 class="text-lg font-bold text-indigo-900 mb-4 border-b border-indigo-200 pb-2 flex items-center">
+                    <span class="mr-2">📊</span> Sectional Breakdown
+                </h3>
+                <div class="space-y-4">
+                    <div v-for="(score, section) in formattedBreakdown" :key="section" class="flex justify-between items-center group">
+                        <span class="text-gray-700 font-medium group-hover:text-indigo-600 transition-colors">{{ formatSectionLabel(section) }}</span>
+                        <div class="flex items-center">
+                            <span class="text-xl font-bold text-gray-800">{{ score }}</span>
+                            <span class="text-sm text-gray-400 ml-1">pts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
@@ -29,7 +44,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import jlptService from '../services/jlptService';
 
@@ -40,8 +55,10 @@ const route = useRoute();
 const score = ref(Number(route.params.score || 0));
 const level = ref('');
 
+const breakdown = ref(route.params.breakdown ? JSON.parse(typeof route.params.breakdown === 'string' ? route.params.breakdown : JSON.stringify(route.params.breakdown)) : {});
+
 onMounted(() => {
-    console.log('Result Page mounted. Received score:', score.value);
+    console.log('Result Page mounted. Received score:', score.value, 'breakdown:', breakdown.value);
     // Try to get level from route params first, then from sessionStorage
     if (route.params.level) {
         level.value = route.params.level;
@@ -52,6 +69,20 @@ onMounted(() => {
         level.value = sessionStorage.getItem('jlpt_last_level') || 'N5';
     }
 });
+
+const formattedBreakdown = computed(() => {
+    return breakdown.value || {};
+});
+
+const formatSectionLabel = (key) => {
+    const labels = {
+        'language_knowledge': 'Language Knowledge (Vocab/Grammar)',
+        'reading': 'Reading',
+        'listening': 'Listening',
+        'language_knowledge_reading': 'Language Knowledge & Reading'
+    };
+    return labels[key] || key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, ' ');
+};
 
 const goToDashboard = () => {
     router.push({ name: 'JlptDashboard' });

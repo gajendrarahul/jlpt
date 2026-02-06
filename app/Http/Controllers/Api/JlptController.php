@@ -21,6 +21,22 @@ class JlptController extends Controller
         $user = $request->user();
         $level = $request->level;
 
+        // Level Progression Check
+        $levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
+        $levelIndex = array_search($level, $levels);
+
+        if ($levelIndex > 0) {
+            $prevLevel = $levels[$levelIndex - 1];
+            $hasPassedPrev = JlptExamSession::where('user_id', $user->id)
+                ->where('level', $prevLevel)
+                ->where('status', 'passed')
+                ->exists();
+
+            if (!$hasPassedPrev) {
+                return response()->json(['message' => "You must pass {$prevLevel} before attempting {$level}."], 403);
+            }
+        }
+
         // Create Exam Session
         $session = JlptExamSession::create([
             'user_id' => $user->id,
@@ -78,7 +94,7 @@ class JlptController extends Controller
         }
 
         if ($session->status === 'completed') {
-             return response()->json(['message' => 'Exam already completed'], 400);
+            return response()->json(['message' => 'Exam already completed'], 400);
         }
 
         $option = JlptOption::find($request->option_id);
@@ -114,33 +130,96 @@ class JlptController extends Controller
         }
 
         if ($session->status === 'completed') {
-             return response()->json(['message' => 'Exam already completed'], 400);
+            return response()->json(['message' => 'Exam already completed'], 400);
         }
 
-        // Calculate score explicitly
-        $totalScore = $session->answers()
-            ->where('is_correct', 1)
-            ->count();
+        // Calculate score breakdown based on level
+        $level = $session->level;
+        $answers = $session->answers()->with('question')->get();
+
+        $breakdown = [];
+        if (in_array($level, ['N1', 'N2', 'N3'])) {
+            $breakdown = [
+                'language_knowledge' => 0,
+                'reading' => 0,
+                'listening' => 0
+            ];
+            foreach ($answers as $answer) {
+                if ($answer->is_correct) {
+                    if (in_array($answer->question->section, ['vocabulary', 'grammar'])) {
+                        $breakdown['language_knowledge']++;
+                    } else {
+                        $breakdown[$answer->question->section]++;
+                    }
+                }
+            }
+        } else {
+            $breakdown = [
+                'language_knowledge_reading' => 0,
+                'listening' => 0
+            ];
+            foreach ($answers as $answer) {
+                if ($answer->is_correct) {
+                    if (in_array($answer->question->section, ['vocabulary', 'grammar', 'reading'])) {
+                        $breakdown['language_knowledge_reading']++;
+                    } else {
+                        $breakdown[$answer->question->section]++;
+                    }
+                }
+            }
+        }
+
+        $totalScore = $answers->where('is_correct', true)->count();
+        $totalQuestions = $answers->count();
+
+        // Pass criteria: > 60% of questions correct
+        // In a real JLPT, it's more complex, but for this mock we'll use a simple threshold.
+        $passScore = ceil($totalQuestions * 0.6);
+        $isPassed = $totalScore >= $passScore;
 
         $session->update([
             'completed_at' => now(),
             'total_score' => $totalScore,
-            'status' => 'completed'
+            'status' => $isPassed ? 'passed' : 'failed'
         ]);
 
         return response()->json([
             'message' => 'Exam finished',
-            'score' => (int)$totalScore
+            'score' => (int) $totalScore,
+            'is_passed' => $isPassed,
+            'breakdown' => $breakdown
         ]);
+    }
+
+    public function getUnlockedLevels(Request $request)
+    {
+        $user = $request->user();
+        $levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
+        $unlocked = ['N5']; // N5 is always unlocked
+
+        foreach (['N5', 'N4', 'N3', 'N2'] as $index => $level) {
+            $hasPassed = JlptExamSession::where('user_id', $user->id)
+                ->where('level', $level)
+                ->where('status', 'passed')
+                ->exists();
+
+            if ($hasPassed) {
+                $unlocked[] = $levels[$index + 1];
+            } else {
+                break; // Stop unlocking if a level hasn't been passed
+            }
+        }
+
+        return response()->json($unlocked);
     }
 
     public function getHistory(Request $request)
     {
-         $history = JlptExamSession::where('user_id', $request->user()->id)
-             ->where('status', 'completed')
-             ->orderBy('created_at', 'desc')
-             ->get();
+        $history = JlptExamSession::where('user_id', $request->user()->id)
+            ->whereIn('status', ['passed', 'failed', 'completed']) // Include new statuses
+            ->orderBy('created_at', 'desc')
+            ->get();
 
-         return response()->json($history);
+        return response()->json($history);
     }
 }
